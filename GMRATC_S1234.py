@@ -76,5 +76,5 @@ if __name__ == '__main__':
     print("T = ")
     printDMatrix(T, m, n)
     print("Total GMRA =", objective_value)
-    print("Completion Time =", np.max(np.sum(Q2[:, J1] * T[:, J1], axis=0) + np.sum(Q2[:, J2] * T[:, J2])))
+    print("Completion Time =", [np.sum(Q2[:, j] * T[:, j], axis=0) + np.sum(Q2[:, J2] * T[:, J2]) for j in J1])
     print("Solution Time = ", int(round(SolutionTime * 1000)), 'ms')
