@@ -71,14 +71,23 @@ class Greedy:
             i += 1
         return T
 
+    def calculate_qualification(self,T):
+        S = self.S1 + self.S2 + self.S4
+        qual = 0
+        if S:
+            qual += np.sum(self.Q1[:,S] * T[:,S])/len(S)
+        if self.S3:
+            qual += np.sum(np.sum(self.Q1[:,self.S3] * T[:,self.S3], axis=0) * self.P)
+        return qual
+
+
     def solve(self):
         # 记录指派结果
         T = np.zeros([self.m, self.n])
         # 不断更新解直到将任务全部分配完成
         for j in range(self.n):
-
             # 为任务 j 选择资格值最高的服务，按照资格值排序
-            service_indices = np.argsort(-Q1[:, j])
+            service_indices = np.argsort(-self.Q[:, j])
             for i in service_indices:
                 T_remain = self.calculate_remain(T)
                 if T_remain[i,j] <= 0:
@@ -91,9 +100,8 @@ class Greedy:
                     T[i, j] = 0  # 回滚该任务分配
                     continue
             #T = self.check(T_remain,T,j)
-
         # 结果
-        average_qualification = np.sum(T * self.Q1) / self.n
+        average_qualification = self.calculate_qualification(T)
         completion_time = self.calculate_total_time(T)
         return T, average_qualification, completion_time
 

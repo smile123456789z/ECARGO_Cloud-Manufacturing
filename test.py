@@ -1,6 +1,6 @@
 # 开发者：欧阳利鑫
 # 开发时间：2023/10/19 16:25
-import GMRATC_S1234
+import GMRATC_S12
 import numpy as np
 import pandas as pd
 m = 30
