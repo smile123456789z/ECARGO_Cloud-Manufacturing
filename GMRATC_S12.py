@@ -41,7 +41,10 @@ class GMRA:
         solver = pulp.GUROBI()
         PB.writeLP('S12')
         PB.solve(solver)
-        T = [v.varValue for v in PB.variables()]
+        T = np.zeros((self.m, self.n))  # 初始化结果数组
+        for i in magent:
+            for j in nrole:
+                T[i][j] = x_ij[i, j].varValue  # 按照原始顺序提取变量值
         return T, pulp.value(PB.objective), PB.solutionTime
 
 
@@ -54,7 +57,7 @@ def printDMatrix(x, m, n):
 
 
 if __name__ == '__main__':
-    """L = [10] * 30
+    L = [10] * 30
     La = [10, 20, 15, 10, 15, 10, 20, 20, 15, 30,
           15, 10, 15, 10, 25, 20, 30, 10, 20, 10,
           15, 20, 15, 25, 10, 10, 10, 25, 10, 20]
@@ -63,32 +66,15 @@ if __name__ == '__main__':
     J1 = [15, 16]
     J2 = list(range(30))
     for s in J1:
-        J2.remove(s)"""
-    m=20
-    n=20
-    q = 0.5  # 资质阈值
-    Q1 = (np.random.randn(m, n) + 7) / 10
-    for i_index in range(m):
-        for j_index in range(n):
-            if Q1[i_index, j_index] <= 0 or Q1[i_index, j_index] >= 1:
-                Q1[i_index, j_index] = rd.uniform(0, 1)
-    Q2 = Q1 * 10 + np.random.randn(m, n)
-    La = np.random.randint(low=2, high=10, size=m, dtype='int')
-    L = np.random.randint(low=1, high=np.sum(La) / n, size=n, dtype='int')
-    ori_GMRA_T, _, _ = GMRA_q.GMRA(Q1, L, La, q).GMRA_solve()
-    GMRA_T = np.array([[ori_GMRA_T[i1 * n + j] for j in range(n)] for i1 in range(m)])
-    p = np.random.randint(low=1, high=10, size=n, dtype='int')
-    p = p / np.sum(p)  # 选择模式子任务概率
-    J1 = [1, 2]
-    J2 = list(range(n))
-    for s in J1:
         J2.remove(s)
-    t = np.max(np.sum(Q2[:,J1]*GMRA_T[:,J1], axis=0))+np.sum(Q2[:,J2]*GMRA_T[:,J2])
     m = Q1.shape[0]
     n = Q1.shape[1]
+    q = 0.5
+    t = 2000
     GRA_Problem = GMRA(Q1, Q2, L, La, t, q, J1, J2)
-    ori_T, objective_value, SolutionTime = GRA_Problem.GMRA_solve()
-    T = np.array([[ori_T[i * n + j] for j in range(n)] for i in range(m)])
+    T, objective_value, SolutionTime = GRA_Problem.GMRA_solve()
+    df = pd.DataFrame(T)
+    df.to_csv('S12_T.csv')
     print("Q1 = ")
     printDMatrix(Q1, m, n)
     print("Q2 = ")

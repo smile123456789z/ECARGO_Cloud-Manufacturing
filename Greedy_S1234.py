@@ -1,6 +1,6 @@
 import numpy as np
 from numpy.ma.extras import average
-
+import time
 
 class Greedy:
     def __init__(self, Q1, Q2, L, La, t, q, P, cycle_time, parallel_subtasks, sequential_subtasks, selective_subtasks, loop_subtasks):
@@ -82,6 +82,7 @@ class Greedy:
 
 
     def solve(self):
+        time1 = time.time()
         # 记录指派结果
         T = np.zeros([self.m, self.n])
         # 不断更新解直到将任务全部分配完成
@@ -103,7 +104,9 @@ class Greedy:
         # 结果
         average_qualification = self.calculate_qualification(T)
         completion_time = self.calculate_total_time(T)
-        return T, average_qualification, completion_time
+        time2 = time.time()
+        solution_time = int(round((time2-time1) * 1000))
+        return T, average_qualification, solution_time
 
 
 # 示例
@@ -126,9 +129,9 @@ if __name__ == '__main__':
     P = [0.3,0.3,0.4]  # 选择结构任务的选择概率
     cycle_time = 2  # 循环结构的循环时间
     problem = Greedy(Q1, Q2, L, La, t, q, P, cycle_time, parallel_subtasks,sequential_subtasks,selective_subtasks,loop_subtasks)
-    assignment, avg_qualification, total_time = problem.solve()
+    assignment, avg_qualification, SolutionTime = problem.solve()
     print("指派结果：", assignment)
     print("平均资质：", avg_qualification)
-    print("总时间：", total_time)
+    print("计算时间：", SolutionTime,'ms')
     print(np.sum(assignment,axis=0))
     print(np.sum(assignment,axis=1))

@@ -23,16 +23,19 @@ class GMRA:
         # 目标函数
         PB += pulp.lpSum(pulp.lpSum(self.Q[i, j] * x_ij[i, j] for i in magent) for j in nrole)
         # 约束条件
-        for i in magent:
-            PB += (pulp.lpSum(x_ij[i, j] for j in nrole) <= self.La[i])
         for j in nrole:
-            PB += (pulp.lpSum(x_ij[i, j] for i in magent) == self.L[j])
+            PB += pulp.lpSum(x_ij[i, j] for i in magent) == self.L[j]
         for i in magent:
+            PB += pulp.lpSum(x_ij[i, j] for j in nrole) <= self.La[i]
             for j in nrole:
-                PB += (self.Q[i, j] * x_ij[i, j] >= self.q * x_ij[i, j])
+                PB += self.Q[i, j] * x_ij[i, j] >= self.q * x_ij[i, j]
 
         PB.solve()
-        T = [v.varValue for v in PB.variables()]
+        # 提取结果
+        T = np.zeros((self.m, self.n))  # 初始化结果数组
+        for i in magent:
+            for j in nrole:
+                T[i][j] = x_ij[i, j].varValue  # 按照原始顺序提取变量值
         return T, pulp.value(PB.objective), PB.solutionTime
 
 
@@ -60,8 +63,7 @@ if __name__ == '__main__':
     m = Q.shape[0]
     n = Q.shape[1]
     GRA_Problem = GMRA(Q, L, La, q)
-    ori_T, objective_value, SolutionTime = GRA_Problem.GMRA_solve()
-    T = np.array([[ori_T[i * n + j] for j in range(n)] for i in range(m)])
+    T, objective_value, SolutionTime = GRA_Problem.GMRA_solve()
     print("Q = ")
     printDMatrix(Q, m, n)
     print("T = ")

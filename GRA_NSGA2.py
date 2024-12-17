@@ -12,7 +12,7 @@ import geatpy as ea
 class GMRAProblem(ea.Problem):  # 继承Problem父类
 
     def __init__(self, M, P, R, nrole, nagent, L, La):
-        name = 'MyProblem'  # 初始化name（函数名称，可以随意设置）
+        name = 'SCOSProblem'  # 初始化name（函数名称，可以随意设置）
         self.m = nagent
         self.n = nrole
         self.L = L
