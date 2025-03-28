@@ -1,0 +1,25 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+import numpy as np
+SolutionTime_mean = pd.read_csv('SolutionTime_Comparison_S1234.csv',index_col=0)
+precise = pd.read_csv('Precise_Comparison_S1234.csv',index_col=0)
+magent = range(8, 32, 2)
+time_lift = np.mean(SolutionTime_mean['NSGA2']-SolutionTime_mean['GUROBI'])
+prices_lift = np.mean(precise['GUROBI']-precise['NSGA2'])
+plt.figure()
+ax1 = plt.subplot(1, 2, 1)
+plt.plot(magent, SolutionTime_mean.iloc[:, 0], marker='D')
+plt.plot(magent, SolutionTime_mean.iloc[:, 1], marker='o')
+plt.plot(magent, SolutionTime_mean.iloc[:, 2], marker='*')
+plt.xlabel('m')
+plt.ylabel('time(ms)')
+plt.legend(['proposed approach', 'NSGA2 approach', 'Greedy approach'])
+ax2 = plt.subplot(1, 2, 2)
+plt.plot(magent, precise.iloc[:, 0], marker='D')
+plt.plot(magent, precise.iloc[:, 1], marker='o')
+plt.plot(magent, precise.iloc[:, 2], marker='*')
+plt.xlabel('m')
+plt.ylabel('precise')
+plt.legend(['proposed approach', 'NSGA2 approach', 'Greedy approach'])
+plt.savefig('Comparison pulp and GA S1234.png')
+plt.show()  # 显示图形
