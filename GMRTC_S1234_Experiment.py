@@ -45,6 +45,14 @@ SolutionTime = np.zeros((group_num, 3))
 objective_value_mean = np.zeros((len(magent), 3))
 SolutionTime_mean = np.zeros((len(magent), 3))
 precise = np.zeros((len(magent), 3))
+# 用于保存最终的统计结果
+columns = ['m', 'Gurobi_min', 'Gurobi_mean', 'Gurobi_max',
+           'NSGA2_min', 'NSGA2_mean', 'NSGA2_max',
+           'Greedy_min', 'Greedy_mean', 'Greedy_max']
+
+# 创建两个 DataFrame 分别保存 objective 和 precise 的统计
+df_objective_stats = pd.DataFrame(columns=columns)
+df_precise_stats = pd.DataFrame(columns=columns)
 for m in magent:
     for i in range(group_num):
         # 参数设置
@@ -66,7 +74,7 @@ for m in magent:
         GMRA_T, _, _ = GMRA_q.GMRA(Q1, L, La, q).GMRA_solve()
         t = calculate_total_time(GMRA_T,Q2,J1,J2,J3,J4,c,P)
         # gurobi求解
-        ori_GMRATC_T, objective_value[i, 0], SolutionTime[i, 0] = GMRATC_S1234.GMRA(Q1, Q2, L, La, t, q, P, c, J1, J2, J3, J4).GMRA_solve()
+        ori_GMRATC_T, objective_value[i, 0], _, SolutionTime[i, 0] = GMRATC_S1234.GMRA(Q1, Q2, L, La, t, q, P, c, J1, J2, J3, J4).GMRA_solve()
         # NSGA2求解
         GMRA_NSGA = NSGA2_S1234.NSGA2(Q1, Q2, L, La, t, q, P, c, J1, J2, J3, J4)
         _, objective_value[i, 1], SolutionTime[i, 1] = GMRA_NSGA.run()
@@ -74,15 +82,46 @@ for m in magent:
         _,objective_value[i, 2], SolutionTime[i, 2] = Greedy_S1234.Greedy(Q1, Q2, L, La, t, q, P, c, J1, J2, J3, J4).solve()
     index = int(m / 2 - 4)
     # 精度
-    precise[index, 0] = 1
-    precise[index, 1] = np.mean(objective_value[:, 1] / objective_value[:, 0])
-    precise[index, 2] = np.mean(objective_value[:, 2] / objective_value[:, 0])
+    precise_nsga2 = objective_value[:, 1] / (objective_value[:, 0] + 1e-10)  # 防止除零
+    precise_greedy = objective_value[:, 2] / (objective_value[:, 0] + 1e-10)
     objective_value_mean[index, :] = np.mean(objective_value, axis=0)
     SolutionTime_mean[index, :] = np.mean(SolutionTime, axis=0)
-df1 = pd.DataFrame(SolutionTime_mean, columns=['GUROBI', 'NSGA2', 'Greedy'])
-df2 = pd.DataFrame(precise, columns=['GUROBI', 'NSGA2', 'Greedy'])
-df1.to_csv('SolutionTime_Comparison_S1234.csv')
-df2.to_csv('Precise_Comparison_S1234.csv')
+    # === 计算 objective_value 的 min/mean/max ===
+    row_Solutiontime = {
+        'm': m,
+        'Gurobi_min': SolutionTime[:, 0].min(),
+        'Gurobi_mean': SolutionTime[:, 0].mean(),
+        'Gurobi_max': SolutionTime[:, 0].max(),
+        'NSGA2_min': SolutionTime[:, 1].min(),
+        'NSGA2_mean': SolutionTime[:, 1].mean(),
+        'NSGA2_max': SolutionTime[:, 1].max(),
+        'Greedy_min': SolutionTime[:, 2].min(),
+        'Greedy_mean': SolutionTime[:, 2].mean(),
+        'Greedy_max': SolutionTime[:, 2].max()
+    }
+    df_objective_stats = pd.concat([df_objective_stats, pd.DataFrame([row_Solutiontime])], ignore_index=True)
+
+    # === 计算 precise（相对性能）的 min/mean/max ===
+    # precise: 相对于 Gurobi 的比率（NSGA2/Gurobi, Greedy/Gurobi）
+
+
+    row_precise = {
+        'm': m,
+        'Gurobi_min': 1.0,  # 基准为 1
+        'Gurobi_mean': 1.0,
+        'Gurobi_max': 1.0,
+        'NSGA2_min': precise_nsga2.min(),
+        'NSGA2_mean': precise_nsga2.mean(),
+        'NSGA2_max': precise_nsga2.max(),
+        'Greedy_min': precise_greedy.min(),
+        'Greedy_mean': precise_greedy.mean(),
+        'Greedy_max': precise_greedy.max()
+    }
+    df_precise_stats = pd.concat([df_precise_stats, pd.DataFrame([row_precise])], ignore_index=True)
+
+# === 保存统计结果到 CSV ===
+df_objective_stats.to_csv('Solution_time_S1234.csv', index=False)
+df_precise_stats.to_csv('Precise_S1234.csv', index=False)
 plt.figure()
 ax1 = plt.subplot(1, 2, 1)
 plt.plot(magent, SolutionTime_mean[:, 0], marker='*')

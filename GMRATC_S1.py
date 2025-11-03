@@ -33,8 +33,11 @@ class GMRA:
             for j in nrole:
                 PB += (self.Q[i, j] * x_ij[i, j] >= self.q * x_ij[i, j])
 
-        PB.solve()
-        T = [v.varValue for v in PB.variables()]
+        solver = pulp.GUROBI()
+        PB.solve(solver)
+        for i in magent:
+            for j in nrole:
+                T[i][j] = x_ij[i, j].varValue  # 按照原始顺序提取变量值
         return T, pulp.value(PB.objective), PB.solutionTime
 
 

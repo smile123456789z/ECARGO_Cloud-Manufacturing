@@ -118,6 +118,7 @@ if __name__ == '__main__':
     n = Q1.shape[1]
     GRA_Problem = GMRA(Q1, Q2, L, La, t, q, P, cycle_time, parallel_subtasks,sequential_subtasks,selective_subtasks,loop_subtasks)
     T, objective_value, completion_time, SolutionTime = GRA_Problem.GMRA_solve()
+    pd.DataFrame(T).to_csv('SCOS1234_T.csv')
     print("Q1 = ")
     printDMatrix(Q1, m, n)
     print("Q2 = ")
