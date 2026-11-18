@@ -1,8 +1,6 @@
 import numpy as np
 import pandas as pd
 import pulp
-import GMRA_q
-import random as rd
 
 
 class GMRA:
