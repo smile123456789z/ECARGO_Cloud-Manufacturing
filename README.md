@@ -6,7 +6,7 @@ ECARGO 用于研究云制造中的服务组合与优化选择（SCOS）。项目
 
 ## 致谢与来源
 
-本项目基于 [ouylx/ECARGO](https://github.com/ouylx/ECARGO) 的 ECARGO 框架进行重构与二次开发，特此感谢原作者欧阳利鑫的贡献。
+本项目基于 [ouylx/ECARGO](https://github.com/ouylx/ECARGO) 的 ECARGO 框架进行重构与二次开发，特此感谢原作者的贡献。
 
 ## 项目功能
 
