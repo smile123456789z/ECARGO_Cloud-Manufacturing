@@ -1,31 +1,15 @@
-import pandas as pd
-import matplotlib.pyplot as plt
-import numpy as np
-SolutionTime = pd.read_csv('Solution_time_S1234.csv',index_col=0)
-precise = pd.read_csv('Precise_S1234.csv',index_col=0)
-magent = range(8, 32, 2)
-time_lift1 = np.mean(SolutionTime['NSGA2_mean']-SolutionTime['Gurobi_mean'])
-prices_lift1 = np.mean(precise['Gurobi_mean']-precise['NSGA2_mean'])
-time_lift2 = np.mean(SolutionTime['Greedy_mean']-SolutionTime['Gurobi_mean'])
-prices_lift2 = np.mean(precise['Gurobi_mean']-precise['Greedy_mean'])
-print(f'Gurobi vs NSGA-II')
-print(f'时间提升：{time_lift1}\n精度提升：{prices_lift1}')
-print(f'Gurobi vs Greedy')
-print(f'时间提升：{time_lift2}\n精度提升：{prices_lift2}')
-plt.figure()
-ax1 = plt.subplot(1, 2, 1)
-plt.plot(magent, SolutionTime['Gurobi_mean'], marker='D')
-plt.plot(magent, SolutionTime['NSGA2_mean'], marker='o')
-plt.plot(magent, SolutionTime['Greedy_mean'], marker='*')
-plt.xlabel('m')
-plt.ylabel('time(ms)')
-plt.legend(['proposed approach', 'NSGA-II approach', 'Greedy approach'])
-ax2 = plt.subplot(1, 2, 2)
-plt.plot(magent, precise['Gurobi_mean'], marker='D')
-plt.plot(magent, precise['NSGA2_mean'], marker='o')
-plt.plot(magent, precise['Greedy_mean'], marker='*')
-plt.xlabel('m')
-plt.ylabel('precise')
-plt.legend(['proposed approach', 'NSGA-II approach', 'Greedy approach'])
-#plt.savefig('Comparison pulp and GA S1234.png')
-plt.show()  # 显示图形
+"""旧入口；实现见 ECARGO 安装包。"""
+from pathlib import Path
+import sys
+
+if not __package__ or not __package__.startswith("ECARGO"):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[0] / "src"))
+
+if __name__ == "__main__":
+    from runpy import run_module
+
+    run_module("ECARGO.plot_graph", run_name="__main__", alter_sys=True)
+else:
+    from importlib import import_module
+
+    sys.modules[__name__] = import_module("ECARGO.plot_graph")

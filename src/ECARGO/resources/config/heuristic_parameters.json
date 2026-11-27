@@ -1,0 +1,24 @@
+{
+  "source": "新增 GA、PSO 对照实现的参数；论文未规定 GA、PSO 参数。",
+  "encoding": "每个原子工作量单位具有 m 个服务优先键和一个分配顺序键；解码为非负整数矩阵。",
+  "constraint_handling": "资质过滤及容量增广路径解码；可行解优先，不可行解按归一化需求缺口及超时排序。",
+  "ga": {
+    "pop_size": 50,
+    "generations": 100,
+    "crossover_rate": 0.95,
+    "mutation_rate": 0.1,
+    "tournament_size": 3,
+    "elite_count": 1,
+    "mutation_definition": "每个子代以此概率随机重置一个原子单位的整行键。"
+  },
+  "pso": {
+    "swarm_size": 50,
+    "iterations": 100,
+    "inertia": 0.7298,
+    "cognitive": 1.49618,
+    "social": 1.49618,
+    "velocity_limit": 0.2,
+    "boundary": "位置裁剪到 [0,1]；撞到边界的速度置零。"
+  },
+  "timing": "搜索、解码、评价及最终校验计入求解毫秒；输入生成、基准求解与文件保存不计入。"
+}

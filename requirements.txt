@@ -1,6 +1,14 @@
+# 依赖用途说明（2026-11-20，仅注释；所有版本条件保持原样）
+# numpy：矩阵、随机输入、整数分配与数值评价。
 numpy>=1.21.0
+# pandas：带标签CSV、逐组实验和统计表。
 pandas>=1.3.0
+# matplotlib：时间/精度/敏感性曲线；show窗口关闭后脚本才继续结束。
 matplotlib>=3.4.0
+# scipy：配对t检验与F分布计算。
 scipy>=1.7.0
+# pulp：整数规划建模接口，本身不是Gurobi求解器。
 pulp>=2.6.0
-gurobipy>=9.5.0  # 注意：Gurobi需要单独安装并获取许可证
+# gurobipy：Gurobi Python接口，运行求解还需要有效许可证。
+# 注意：Gurobi 需要单独配置可用许可证。
+gurobipy>=9.5.0

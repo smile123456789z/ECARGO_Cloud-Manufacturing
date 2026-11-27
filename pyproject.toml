@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ecargo"
+version = "0.1.0"
+description = "Service composition and optimal selection for cloud manufacturing"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+dynamic = ["dependencies"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["ECARGO", "ECARGO.*"]
+namespaces = false
+
+[tool.setuptools.dynamic]
+dependencies = {file = ["requirements.txt"]}
+
+[tool.setuptools.package-data]
+ECARGO = ["resources/benchmark/*.npy", "resources/benchmark/*.csv", "resources/config/*.json", "resources/case_study/*.csv"]

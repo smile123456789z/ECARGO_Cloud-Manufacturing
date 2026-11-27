@@ -1,0 +1,171 @@
+{
+  "source": "SCOS 论文修订稿（Scientific Reports）",
+  "source_sha256": "dc857cc47b31766bdf3cad99a35d1892fa781ce6b92d54d5b57be3d8dadbe91b",
+  "index_convention": "Python 索引从 0 开始；论文 CS/ST 编号从 1 开始。",
+  "bearing_time_overrides": [
+    {
+      "i": 0,
+      "j": 2,
+      "before": 7.89,
+      "after": 7.98,
+      "source": "Table 1(d), CS1-ST3"
+    },
+    {
+      "i": 4,
+      "j": 3,
+      "before": 5.54,
+      "after": 5.45,
+      "source": "Table 1(d), CS5-ST4"
+    }
+  ],
+  "original_La": [
+    10,
+    20,
+    15,
+    10,
+    15,
+    10,
+    20,
+    20,
+    15,
+    30,
+    15,
+    10,
+    15,
+    10,
+    25,
+    20,
+    30,
+    10,
+    20,
+    10,
+    15,
+    20,
+    15,
+    25,
+    10,
+    10,
+    10,
+    25,
+    10,
+    20
+  ],
+  "figure7_capacity_overrides": [
+    {
+      "i": 2,
+      "before": 15,
+      "after": 5,
+      "source": "Table 2(b), CS3"
+    },
+    {
+      "i": 3,
+      "before": 10,
+      "after": 5,
+      "source": "Table 2(b), CS4"
+    },
+    {
+      "i": 9,
+      "before": 30,
+      "after": 10,
+      "source": "Table 2(b), CS10"
+    }
+  ],
+  "figure7_time_overrides": [
+    {
+      "i": 8,
+      "j": 2,
+      "before": 10.69,
+      "after": 10.69,
+      "source": "Table 2(d), CS9-ST3",
+      "note": "已核对原 NPY：此格原本就是 10.69，不需要修改。"
+    }
+  ],
+  "figure7": {
+    "parallel_subtasks": [
+      15,
+      16
+    ],
+    "sequential_subtasks": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29
+    ],
+    "selective_subtasks": [],
+    "loop_subtasks": [],
+    "P": [],
+    "cycle_time": 2,
+    "t": 2000,
+    "q": 0.5
+  },
+  "figure8": {
+    "parallel_subtasks": [
+      1,
+      2
+    ],
+    "sequential_subtasks": [
+      0,
+      3,
+      6,
+      9
+    ],
+    "selective_subtasks": [
+      4,
+      5
+    ],
+    "loop_subtasks": [
+      7,
+      8
+    ],
+    "n": 10,
+    "m_values": [
+      8,
+      10,
+      12,
+      14,
+      16,
+      18,
+      20,
+      22,
+      24,
+      26,
+      28,
+      30
+    ],
+    "groups": 50,
+    "q": 0.5,
+    "pop_size": 50,
+    "generations": 100,
+    "crossover_rate": 0.95,
+    "mutation_rate": 0.1
+  },
+  "original_nsga": {
+    "crossover_rate": 1,
+    "mutation_rate": 0.01
+  },
+  "unchanged": "NPY/CSV 原文件不修改；未见于论文的剩余输入保留；不改变目标函数、整数变量、需求/容量/资质/时间约束与原搜索流程。"
+}

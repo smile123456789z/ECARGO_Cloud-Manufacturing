@@ -1,0 +1,12 @@
+{
+  "source": "用户 2026-11-22 最新要求：交叉率 0.95、变异率 0.1，与论文原文一致。",
+  "crossover_rate": 0.95,
+  "mutation_rate": 0.1,
+  "paper_reference_rates": {
+    "crossover_rate": 0.95,
+    "mutation_rate": 0.1
+  },
+  "scope": "NSGA-II 的搜索概率；paper/original profile 只选择模型输入，不覆盖此配置。",
+  "probability_definition": "交叉率用于每对父代；变异率用于每个子代，不是每个矩阵元素。",
+  "model_policy": "质量目标、四结构时间公式、整数需求/容量/资质/时间约束不修改。"
+}
